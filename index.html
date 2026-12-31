@@ -743,7 +743,6 @@ addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button
 
 const dot=(a,b,s,c)=>R(a-s/2,b-s/2,s,s,c),ring=(a,b,t,c)=>{for(let k=0;k<3;k++){const u=(t*.5+k/3)%1,r=6+u*42;for(let q=0;q<40;q++)bl((1-u)*.7,()=>dot(a+Math.cos(q*.157)*r,b+Math.sin(q*.157)*r*.7,1,c))}};
 function act(txt,t){
-if(/поезд привёз/.test(txt)&&t>1.2){const u=Math.min(1,(t-1.2)/2.4),a=150-56*u,b=130-60*Math.sin(u*2.2)+Math.sin(t*3)*2;glow(a,b,18,'#ffe9a077');R(a-8,b-5,16,11,'#fff3d6');for(let k=0;k<7;k++){R(a-8+k,b-5+k*.8,1.4,1,'#b98558');R(a+7-k,b-5+k*.8,1.4,1,'#b98558')}dot(a,b+1,3,'#c8434b')}
 if(/клочка/.test(txt))for(let k=0;k<4;k++){const u=Math.max(0,Math.min(1,(t-.5-k*.45)/.9));if(u){const a=66+k*11+Math.sin((1-u)*6+k)*9,b=60+96*u*u,w=3+Math.abs(Math.cos((1-u)*9+k))*5;R(a-w/2,b-3,w,5,'#fff6dc');R(a-w/3,b-1,w*.6,.8,'#8a7a5a')}}
 if(/оборвала/.test(txt)){const sw=Math.sin(t*2.6)*10;for(let i=0;i<96;i+=2)R(i,78+i*i/230+sw*(i/96)**2,2,1,'#1c1633');if((t*3|0)%3==0){const a=96,b=78+40+sw;glow(a,b,20,'#9fd8ff88');for(let k=0;k<9;k++)dot(a+Math.sin(k*7+t*30)*9,b+Math.cos(k*5+t*23)*7,1.3,'#eef9ff')}}
 if(/эфир|приёмник|ручки/i.test(txt))ring(96,82,t,'#ffd57a');
