@@ -710,7 +710,7 @@ const uR=gl.getUniformLocation(pr,'res'),size=w=>{g.dataset.q=w;g.width=cv.width
 {let w=1152,last=0,sum=0,n=0;const watch=now=>{const d=now-last;last=now;if(d<200){sum+=d;if(++n==90){if(sum/n>24&&w>576)size(w-=288);sum=n=0}}if(w>576)requestAnimationFrame(watch)};requestAnimationFrame(watch)}
 U=Object.fromEntries(['t','fade','hot','cam','K3','lp'].map(n=>[n,gl.getUniformLocation(pr,n)]));
 g.addEventListener('webglcontextlost',()=>{g.remove();post=()=>{}});
-post=()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv);gl.uniform1f(U.t,performance.now()/1000%600);gl.uniform1f(U.fade,FX.fade);gl.uniform1f(U.hot,FX.hot);gl.uniform4fv(U.cam,FX.cam);gl.uniform3fv(U.lp,FX.lp||[0,0,0]);FX.lp=null;gl.uniform3f(U.K3,C?1:0,SC.out?1:0,0);gl.drawArrays(gl.TRIANGLES,0,3)};
+post=()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv);gl.uniform1f(U.t,performance.now()/1000%600);gl.uniform1f(U.fade,FX.fade);gl.uniform1f(U.hot,FX.hot);gl.uniform4fv(U.cam,FX.cam);gl.uniform3fv(U.lp,FX.lp||[0,0,0]);FX.lp=null;gl.uniform3f(U.K3,C?1:0,0,0);gl.drawArrays(gl.TRIANGLES,0,3)};
 if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){g.remove();post=()=>{}}}
 const d9=draw;draw=()=>{FX.cam=[0,0,1,1];FX.fade=1;FX.hot=0;d9();post()};}
 
@@ -804,14 +804,14 @@ const dg=new T.BufferGeometry();[['position',pos,3],['c',col,3],['q',par,2]].for
 put(new T.Points(dg,mat('attribute vec3 c;attribute vec2 q;uniform float h;varying vec3 C;varying float o;void main(){C=c;o=q.y;gl_PointSize=h*q.x;gl_Position=vec4(position.x*2.-1.,1.-position.y*2.,0.,1.);}',
 'varying vec3 C;varying float o;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(C,(exp(-d*d*5.)+smoothstep(.3,0.,d))*o*step(d,1.));}',1)),2);
 const rnd=Math.random,add=(x,y,vx,vy,s,c,l,g=0)=>{if(P3.length<M)P3.push({x,y,vx,vy,s,c,l,L:l,g})};
-const gold=[1,.72,.3],ice=[.6,.85,1],warm=[1,.82,.55];
+const ice=[.6,.85,1],warm=[1,.82,.55];
 let last=performance.now(),gust=0,len=0,W=0,H=0,slow=0;
 const frame=now=>{requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
 if(st.clientWidth!=W||st.clientHeight!=H){W=st.clientWidth;H=st.clientHeight;R3.setSize(W,H,false);U.asp.value=W/H||1;U.h.value=H*R3.getPixelRatio()}
 const scn=typeof SC!='undefined'?SC:{},inside=C&&(scn.room||scn.hall),off=G||boot,map=!C&&!off;
 const l=$('cap').textContent.length;if(C&&l<len-5)gust=1;len=l;gust*=.97;
 U.t.value+=dt;U.w.value+=dt*(.012+Math.sin(now/5000)*.01+gust*.25);
-U.sky.value=map?54/SZ.H+.04:.4;au.visible=!off&&!inside;U.a.value=1;
+U.sky.value=map?54/SZ.H+.04:.4;au.visible=map;U.a.value=1;
 if(map){if(rnd()<.004)add(rnd()*.7,rnd()*.1,.45,.14,.022,[1,1,1],.9)}
 if(inside&&rnd()<.5)add(rnd(),rnd(),(rnd()-.5)*.015,-rnd()*.015,.004+rnd()*.009,warm,3+rnd()*3);
 P3.filter(p=>p.s==.022).forEach(p=>add(p.x,p.y,0,0,.012,ice,.45));
