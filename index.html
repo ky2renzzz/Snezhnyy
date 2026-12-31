@@ -812,8 +812,7 @@ const scn=typeof SC!='undefined'?SC:{},inside=C&&(scn.room||scn.hall),off=G||boo
 const l=$('cap').textContent.length;if(C&&l<len-5)gust=1;len=l;gust*=.97;
 U.t.value+=dt;U.w.value+=dt*(.012+Math.sin(now/5000)*.01+gust*.25);
 U.sky.value=map?54/SZ.H+.04:.4;au.visible=!off&&!inside;U.a.value=1;
-if(map){const fx=MX(96)/SZ.W,fy=MY(142)/SZ.H;if(rnd()<.6)add(fx+(rnd()-.5)*.012,fy,(rnd()-.5)*.025,-.04-rnd()*.08,.006+rnd()*.008,gold,1+rnd());
- if(rnd()<.004)add(rnd()*.7,rnd()*.1,.45,.14,.022,[1,1,1],.9)}
+if(map){if(rnd()<.004)add(rnd()*.7,rnd()*.1,.45,.14,.022,[1,1,1],.9)}
 if(inside&&rnd()<.5)add(rnd(),rnd(),(rnd()-.5)*.015,-rnd()*.015,.004+rnd()*.009,warm,3+rnd()*3);
 P3.filter(p=>p.s==.022).forEach(p=>add(p.x,p.y,0,0,.012,ice,.45));
 if(off)P3.length=0;
