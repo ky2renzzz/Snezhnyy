@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>Snezhnyy</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -8,7 +9,7 @@
 <meta name="claude:search" content="Уютная зимняя пиксельная игра-симулятор на русском: игрок руководит вымышленным НИИ, ходит по заснеженному городку, обучает нейросеть, собирает данные и принимает решения. Персонажи помнят поступки, сюжет ветвится, в финале несколько концовок. Сюжет идёт с уютными пиксельными катсценами.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101110;--panel:#f4ecda;--ink:#161714;--line:#d9c9a8;--btn:#fffaf0;--snow:#e4e2d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#101110;--panel:#f4ecda;--ink:#161714;--line:#d9c9a8;--btn:#fffaf0;--snow:#e4e2d8;color-scheme:dark;box-sizing:border-box;padding-top:max(env(safe-area-inset-top,0px),var(--tg-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--tg-bottom,0px))}
 @media(prefers-color-scheme:dark){:root{--panel:#1c1e1b;--ink:#f4ecda;--line:#43473f;--btn:#2d302a}}
 *{box-sizing:inherit}
 html,body{height:100%}body{margin:0;overflow:hidden;background:var(--bg);color:var(--snow);font:500 20px/1.15 zmh,Caveat,cursive}
@@ -23,7 +24,7 @@ canvas{display:block;image-rendering:pixelated}#c{width:100%;height:100%;touch-a
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 nav button{font:700 19px zmh,Caveat,cursive;padding:8px 0;border-radius:10px;border:0;background:#2d302a;color:#fff;cursor:pointer}
 .pulse{animation:pl 1s infinite alternate}@keyframes pl{to{background:#a8916a}}
-#box{display:none;position:fixed;left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom,0px));max-height:62%;max-width:520px;margin:auto;overflow:auto;background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 -6px 30px #000a;z-index:5}
+#box{display:none;position:fixed;left:8px;right:8px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--tg-bottom,0px)));max-height:62%;max-width:520px;margin:auto;overflow:auto;background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 -6px 30px #000a;z-index:5}
 #box.open{display:block}
 #face{float:left;width:72px;height:72px;margin:0 10px 4px 0;border-radius:10px}
 h2{font:400 21px/1.2 zmh,'Marck Script',cursive;margin:0 36px 4px 0}p{margin:0;white-space:pre-line}
@@ -810,5 +811,27 @@ dg.setDrawRange(0,P3.length);Object.values(dg.attributes).forEach(a=>a.needsUpda
 slow=dt>.03?slow+1:Math.max(0,slow-1);if(slow>90){R3.setPixelRatio(1);W=0;slow=0}
 R3.render(sc,cam)};requestAnimationFrame(frame)};
 document.head.append(lib)}
+</script>
+<script>
+(()=>{
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(!tg)return;
+try{tg.ready();tg.expand()}catch(e){}
+try{tg.setHeaderColor&&tg.setHeaderColor('#101110')}catch(e){}
+try{tg.setBackgroundColor&&tg.setBackgroundColor('#101110')}catch(e){}
+try{tg.setBottomBarColor&&tg.setBottomBarColor('#101110')}catch(e){}
+try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}
+const sync=()=>{
+const r=document.documentElement.style;
+const sa=tg.safeAreaInset||{},csa=tg.contentSafeAreaInset||{};
+r.setProperty('--tg-top',(Math.max(sa.top||0,csa.top||0))+'px');
+r.setProperty('--tg-bottom',(sa.bottom||0)+'px');
+if(tg.viewportStableHeight)r.height=tg.viewportStableHeight+'px';
+else r.removeProperty('height');
+};
+sync();
+try{tg.onEvent('viewportChanged',sync);tg.onEvent('safeAreaChanged',sync);tg.onEvent('contentSafeAreaChanged',sync)}catch(e){}
+if(tg.HapticFeedback)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))try{tg.HapticFeedback.impactOccurred('light')}catch(err){}});
+})();
 </script>
 </body></html>
